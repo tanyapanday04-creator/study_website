@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResources - School Study Materials Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 40px auto 0;
+            display: flex;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Main Content */
+        .classes-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .class-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-card.primary {
+            border-top: 5px solid #e74c3c;
+        }
+
+        .class-card.middle {
+            border-top: 5px solid #3498db;
+        }
+
+        .class-card.secondary {
+            border-top: 5px solid #2ecc71;
+        }
+
+        .class-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .class-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .class-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Subjects Section */
+        .subjects-section {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .subject-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subject-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .subject-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .subject-card .btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* NCERT Section */
+        .ncert-section {
+            padding: 80px 0;
+        }
+
+        .ncert-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 50px;
+        }
+
+        .ncert-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .ncert-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .ncert-books {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .ncert-book-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .ncert-book-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .book-cover {
+            height: 200px;
+            background-color: #f1f8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-cover i {
+            font-size: 5rem;
+            color: var(--secondary);
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .book-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .classes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .subjects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .classes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .search-box input {
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .search-box button {
+                border-radius: 0 0 10px 10px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Edu<span>Resources</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#classes">Classes</a></li>
+                    <li><a href="#subjects">Subjects</a></li>
+                    <li><a href="#ncert">NCERT</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Free Study Materials for Classes 1 to 10</h2>
+            <p>Access NCERT textbooks, chapter notes, sample papers, and revision materials for all subjects. Download PDFs for free and enhance your learning experience.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for study materials, books, or notes...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="classes-section" id="classes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Classes 1 to 10</h2>
+                <p>Select your class to access study materials, NCERT textbooks, notes, and practice papers</p>
+            </div>
+            
+            <div class="classes-grid">
+                <!-- Primary Classes (1-5) -->
+                <div class="class-card primary">
+                    <i class="fas fa-pencil-alt"></i>
+                    <h3>Class 1</h3>
+                    <p>English, Hindi, Maths, EVS</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card primary">
+                    <i class="fas fa-book"></i>
+                    <h3>Class 2</h3>
+                    <p>English, Hindi, Maths, EVS</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card primary">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Class 3</h3>
+                    <p>English, Hindi, Maths, EVS</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card primary">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Class 4</h3>
+                    <p>English, Hindi, Maths, EVS</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card primary">
+                    <i class="fas fa-flask"></i>
+                    <h3>Class 5</h3>
+                    <p>English, Hindi, Maths, Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <!-- Middle Classes (6-8) -->
+                <div class="class-card middle">
+                    <i class="fas fa-atom"></i>
+                    <h3>Class 6</h3>
+                    <p>Maths, Science, Social Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card middle">
+                    <i class="fas fa-history"></i>
+                    <h3>Class 7</h3>
+                    <p>Maths, Science, Social Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card middle">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Class 8</h3>
+                    <p>Maths, Science, Social Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <!-- Secondary Classes (9-10) -->
+                <div class="class-card secondary">
+                    <i class="fas fa-molecular"></i>
+                    <h3>Class 9</h3>
+                    <p>Maths, Science, Social Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+                
+                <div class="class-card secondary">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Class 10</h3>
+                    <p>Maths, Science, Social Science</p>
+                    <a href="#" class="btn">View Materials</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects-section" id="subjects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Subjects & Study Materials</h2>
+                <p>Access chapter-wise notes, NCERT solutions, sample papers, and revision notes for all subjects</p>
+            </div>
+            
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Mathematics</h3>
+                    <p>NCERT textbooks, solutions, formulas, practice papers</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Science</h3>
+                    <p>Physics, Chemistry, Biology notes and lab manuals</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Social Science</h3>
+                    <p>History, Geography, Civics, Economics</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>English</h3>
+                    <p>Grammar, literature, writing skills, sample papers</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-language"></i>
+                    <h3>Hindi</h3>
+                    <p>व्याकरण, अपठित गद्यांश, निबंध, पत्र लेखन</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-desktop"></i>
+                    <h3>Computer Science</h3>
+                    <p>Basics of computers, programming, IT</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Art & Craft</h3>
+                    <p>Drawing, painting, craft ideas and tutorials</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+                
+                <div class="subject-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Music</h3>
+                    <p>Music theory, lessons, and practice sheets</p>
+                    <a href="#" class="btn">Download PDFs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NCERT Section -->
+    <section class="ncert-section" id="ncert">
+        <div class="container">
+            <div class="section-title">
+                <h2>NCERT Resources</h2>
+                <p>Download latest NCERT textbooks, solutions, and exemplar problems for all classes</p>
+            </div>
+            
+            <div class="ncert-info">
+                <h3>About NCERT Books</h3>
+                <p>The National Council of Educational Research and Training (NCERT) is an autonomous organization of the Government of India that was established to assist and advise the Central and State Governments on policies and programs for qualitative improvement in school education.</p>
+                <p>NCERT textbooks are prescribed by the Central Board of Secondary Education (CBSE) and are followed by many state boards. These books are known for their clear concepts, comprehensive coverage, and student-friendly approach.</p>
+                <p>On this portal, you can download NCERT textbooks, solutions, and supplementary material for classes 1 to 10 in PDF format for free.</p>
+            </div>
+            
+            <div class="ncert-books">
+                <div class="ncert-book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>NCERT Mathematics</h4>
+                        <p>Class 10 - Latest Edition with solved examples and exercises</p>
+                        <a href="#" class="btn">Download PDF</a>
+                    </div>
+                </div>
+                
+                <div class="ncert-book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>NCERT Science</h4>
+                        <p>Class 9 & 10 - Physics, Chemistry, Biology combined</p>
+                        <a href="#" class="btn">Download PDF</a>
+                    </div>
+                </div>
+                
+                <div class="ncert-book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>NCERT Social Science</h4>
+                        <p>Class 8 - History, Geography, Civics, Economics</p>
+                        <a href="#" class="btn">Download PDF</a>
+                    </div>
+                </div>
+                
+                <div class="ncert-book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>NCERT English</h4>
+                        <p>Class 7 - Honeycomb, An Alien Hand supplementary</p>
+                        <a href="#" class="btn">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EduResources</h3>
+                    <p>Providing free educational resources for students of classes 1 to 10. Download NCERT books, notes, sample papers, and more.</p>
+                    <p><i class="fas fa-envelope"></i> contact@eduresources.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#classes">Classes</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#ncert">NCERT Books</a></li>
+                        <li><a href="#">Sample Papers</a></li>
+                        <li><a href="#">Revision Notes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Classwise Materials</h3>
+                    <ul>
+                        <li><a href="#">Class 1-5 Resources</a></li>
+                        <li><a href="#">Class 6-8 Resources</a></li>
+                        <li><a href="#">Class 9 Resources</a></li>
+                        <li><a href="#">Class 10 Resources</a></li>
+                        <li><a href="#">CBSE Syllabus</a></li>
+                        <li><a href="#">State Board Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Copyright</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 EduResources. All rights reserved. | This website is for educational purposes only.</p>
+                <p>NCERT books are copyright of NCERT and we are sharing them for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('header nav');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Class card click functionality
+        document.querySelectorAll('.class-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('btn')) {
+                    const className = this.querySelector('h3').textContent;
+                    alert(`You selected ${className}. In a real application, this would redirect to the ${className} study materials page.`);
+                }
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value;
+            if (searchTerm.trim()) {
+                alert(`Searching for: "${searchTerm}". In a real application, this would show results for your query.`);
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Responsive menu close on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('header nav').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
